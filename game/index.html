@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>TWIN LANTERNS</h1>
+        <p>spot the difference &middot; six twin pictures</p>
+      </div>
+    </div>
+    <div id="scene-title">
+      <div id="scene-kicker">SCENE 1 OF 6 &middot; EASY</div>
+      <div id="scene-name">The Night Market</div>
+    </div>
+    <div id="remain-box">
+      <div id="remain-num">8</div>
+      <div id="remain-label">DIFFERENCES<br>REMAIN</div>
+    </div>
+  </header>
+
+  <section id="hud">
+    <div class="hud-chip" id="found-chip">FOUND <b id="found-num">0 / 8</b><span id="found-dots"></span></div>
+    <div class="hud-chip" id="timer-chip">TIME <b id="timer-num">2:30</b>
+      <span id="timer-track"><span id="timer-fill"></span></span></div>
+    <div class="hud-chip">SCORE <b id="score-num">0</b></div>
+    <div class="hud-chip">STREAK <b id="streak-num">&times;1</b></div>
+    <div class="hud-chip" id="lives-chip">MISSES <b id="lives-num">&#9829;&#9829;&#9829;</b></div>
+    <div class="hud-spacer"></div>
+    <button id="btn-hint" type="button">Hint <span id="hint-num">(3)</span> <kbd>H</kbd></button>
+    <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+    <button id="btn-restart" type="button">Restart <kbd>R</kbd></button>
+    <button id="btn-next" type="button" class="primary">Next scene <kbd>N</kbd></button>
+  </section>
+
+  <section id="panels">
+    <figure class="panel" id="panel-a">
+      <figcaption><span class="panel-tag tag-a">A</span> ORIGINAL</figcaption>
+      <canvas id="canvas-a" width="1120" height="800"></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true"><span id="vs-ring">vs</span><span id="vs-count">8 to find</span></div>
+    <figure class="panel" id="panel-b">
+      <figcaption><span class="panel-tag tag-b">B</span> ALTERED TWIN</figcaption>
+      <canvas id="canvas-b" width="1120" height="800"></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-kicker">SCENE CLEAR</div>
+        <h2 id="overlay-title">Every difference found!</h2>
+        <p id="overlay-body"></p>
+        <div id="overlay-stars">&#9733;&#9733;&#9733;</div>
+        <button id="btn-overlay" type="button" class="primary big">Next scene &rarr;</button>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
+  </section>
+
+  <footer id="bottombar">
+    <nav id="scene-tabs" aria-label="Scenes"></nav>
+    <p id="howto">Click either picture where they differ &middot; arrow keys move the ring, <kbd>Tab</kbd> switches picture, <kbd>Enter</kbd> marks &middot; a wrong mark costs 5 seconds</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
